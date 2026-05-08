@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMAIA: Global Maternal Safety</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Urbanist:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0C0C0C;
+            color: #F9FAF2;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Urbanist', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            max-height: 400px;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+        .text-coral { color: #E27D60; }
+        .text-teal { color: #4B908E; }
+        .text-gold { color: #E8A87C; }
+        .bg-coral { background-color: #E27D60; }
+        .bg-teal { background-color: #4B908E; }
+        .bg-gold { background-color: #E8A87C; }
+        .border-coral { border-color: #E27D60; }
+        .border-teal { border-color: #4B908E; }
+        .border-gold { border-color: #E8A87C; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen">
+    <!-- I confirm that NEITHER Mermaid JS NOR SVG were used anywhere in the output. -->
+    <!-- Palette: Vibrant Omaia Pitch (Coral: #E27D60, Teal: #4B908E, Gold: #E8A87C, Dark: #0C0C0C) -->
+    <!-- Plan: Hero -> The Crisis (Donut) -> Market Scale (Bar) -> Triple Helix Ecosystem (CSS Diagram) -> Target Economics (Stacked Bar) -> Roadmap (CSS Timeline) -->
+    <!-- Visual Choices: 1. Crisis -> Inform -> Donut Chart (Chart.js), 2. Market -> Compare -> Horizontal Bar (Chart.js), 3. Ecosystem -> Organize -> Overlapping CSS Circles, 4. Economics -> Compare [...] -->
+
+    <nav class="sticky top-0 z-50 glass-card border-b-0 border-white/10 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="text-3xl font-black tracking-widest text-white">OMAIA</div>
+            <div class="hidden md:flex space-x-6 text-sm font-semibold tracking-wider uppercase text-gray-400">
+                <a href="#crisis" class="hover:text-coral transition-colors">The Crisis</a>
+                <a href="#market" class="hover:text-teal transition-colors">Market</a>
+                <a href="#ecosystem" class="hover:text-gold transition-colors">Triple Helix</a>
+                <a href="#economics" class="hover:text-coral transition-colors">Economics</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="max-w-6xl mx-auto px-6 py-20 md:py-32 flex flex-col items-center text-center">
+        <div class="inline-block px-4 py-1 rounded-full border border-teal text-teal font-bold text-xs tracking-widest mb-6 uppercase">
+            Preventative Digital Care
+        </div>
+        <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+            Getting the <span class="text-coral">Start of Life</span> Right
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-400 max-w-3xl leading-relaxed">
+            A systemic solution to the maternal mental health pandemic. Powered by Agentic AI, clinically validated, and built to ensure emotional support is a birthright, not a privilege.
+        </p>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 space-y-32 pb-32">
+
+        <section id="crisis" class="scroll-mt-24">
+            <div class="mb-10 text-center md:text-left">
+                <h2 class="text-4xl font-bold mb-4 text-white">1. A Global Pandemic in Silence</h2>
+                <p class="text-gray-400 text-lg max-w-4xl">
+                    Maternal mental health is currently in a state of systemic failure. Traditional healthcare workflows are stretched, leaving critical gaps between appointments. The result is a silence that costs lives.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="glass-card rounded-2xl p-8 shadow-2xl">
+                    <h3 class="text-2xl font-bold text-teal mb-2">Pregnancies at Risk</h3>
+                    <p class="text-sm text-gray-400 mb-6">Proportion of pregnancies marked by clinically significant anxiety, fear, or stress requiring intervention.</p>
+                    <div class="chart-container">
+                        <canvas id="crisisChart"></canvas>
+                    </div>
+                </div>
+                <div class="space-y-8">
+                    <div class="flex items-start space-x-4">
+                        <div class="text-5xl">😢</div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Human Toll</h4>
+                            <p class="text-gray-400 leading-relaxed">Without early intervention, high-stress pregnancies escalate into birth complications, postpartum depression, and suboptimal child development.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="text-5xl">💰</div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Economic Burden</h4>
+                            <p class="text-gray-400 leading-relaxed">The cost of inaction is staggering, creating a <span class="text-coral font-bold">$9.1 Billion</span> yearly crisis cost in the US alone.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-6 border-l-4 border-coral">
+                        <div class="text-3xl font-black text-coral mb-1">$4,000</div>
+                        <div class="text-sm font-bold uppercase tracking-wider text-gray-300">Societal Savings Per Case</div>
+                        <p class="text-sm text-gray-500 mt-2">Preventing a single high-risk escalation creates massive systemic value across medical and societal domains.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="market" class="scroll-mt-24">
+            <div class="mb-10 text-center md:text-left">
+                <h2 class="text-4xl font-bold mb-4 text-white">2. The Scale of the Opportunity</h2>
+                <p class="text-gray-400 text-lg max-w-4xl">
+                    We operate at the intersection of Digital Health and Maternal Safety—a $1.5B global market. By focusing on the Serviceable Addressable Market (SAM) of high-stress individuals, we address a $31.5M segment with immediate ROI.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="text-sm text-gray-400 font-bold tracking-widest uppercase mb-1">Target Penetration</div>
+                        <div class="text-4xl font-black text-teal mb-2">315,000 Users</div>
+                        <p class="text-gray-400 text-sm">Achieving just a 1% penetration (SOM) within our priority regions creates a transformative health network.</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="text-sm text-gray-400 font-bold tracking-widest uppercase mb-1">Value Creation Multiplier</div>
+                        <div class="text-4xl font-black text-gold mb-2">9x SROI</div>
+                        <p class="text-gray-400 text-sm">Every $1 invested in Omaia's preventative care yields $9 in systemic healthcare savings and productivity.</p>
+                    </div>
+                </div>
+                <div class="lg:col-span-3 glass-card rounded-2xl p-8 shadow-2xl">
+                    <h3 class="text-2xl font-bold text-coral mb-2">Global Birthing Cohorts</h3>
+                    <p class="text-sm text-gray-400 mb-6">Market sizing breakdown from total births to our actionable priority segment (figures in millions).</p>
+                    <div class="chart-container">
+                        <canvas id="marketChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ecosystem" class="scroll-mt-24">
+            <div class="mb-10 text-center md:text-left">
+                <h2 class="text-4xl font-bold mb-4 text-white">3. The Omaia Vertical: A Blue Ocean</h2>
+                <p class="text-gray-400 text-lg max-w-4xl">
+                    Omaia is not just another wellness application. We occupy a unique vertical by merging deep perinatal specialism with clinical-grade safety. Our "Triple Helix" collaboration model ensures credibility at every level.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="relative h-[400px] w-full flex items-center justify-center">
+                    <div class="absolute top-4 left-1/2 -translate-x-1/2 w-48 h-48 rounded-full border-2 border-teal bg-teal/10 flex flex-col justify-center items-center text-center p-4 shadow-[0_0_30px_rgba(75,144,142,0.3)]">
+                        <span class="text-2xl mb-1">🎓</span>
+                        <span class="font-bold text-teal text-sm">Karlstad University</span>
+                        <span class="text-[10px] text-gray-400 uppercase mt-1">Research & Ethics</span>
+                    </div>
+                    <div class="absolute bottom-12 left-4 md:left-12 w-48 h-48 rounded-full border-2 border-gold bg-gold/10 flex flex-col justify-center items-center text-center p-4 shadow-[0_0_30px_rgba(232,168,124,0.3)]">
+                        <span class="text-2xl mb-1">🏥</span>
+                        <span class="font-bold text-gold text-sm">Region Värmland</span>
+                        <span class="text-[10px] text-gray-400 uppercase mt-1">Clinical Practice</span>
+                    </div>
+                    <div class="absolute bottom-12 right-4 md:right-12 w-48 h-48 rounded-full border-2 border-coral bg-coral/10 flex flex-col justify-center items-center text-center p-4 shadow-[0_0_30px_rgba(226,125,96,0.3)]">
+                        <span class="text-2xl mb-1">⚙️</span>
+                        <span class="font-bold text-coral text-sm">Omaia AB</span>
+                        <span class="text-[10px] text-gray-400 uppercase mt-1">Agentic Technology</span>
+                    </div>
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 mt-4 z-30 pointer-events-none">
+                        <div class="bg-black/80 px-4 py-2 rounded-lg border border-white/20 text-xs font-black tracking-widest text-white shadow-xl text-center">
+                            TRIPLE HELIX<br><span class="text-coral">ECOSYSTEM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="glass-card rounded-xl p-6 border-l-2 border-teal">
+                        <h4 class="text-lg font-bold text-white mb-2">Ethical Validation (Academia)</h4>
+                        <p class="text-sm text-gray-400">Continuous rigorous scientific design and high-impact publications driving our research profile and safety parameters.</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-6 border-l-2 border-gold">
+                        <h4 class="text-lg font-bold text-white mb-2">Systemic Integration (Clinical)</h4>
+                        <p class="text-sm text-gray-400">Moving beyond direct-to-consumer into public healthcare workflows, backed by active LOIs with NHS University Hospitals.</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-6 border-l-2 border-coral">
+                        <h4 class="text-lg font-bold text-white mb-2">Agentic Innovation (Technology)</h4>
+                        <p class="text-sm text-gray-400">"Maia" is a clinical-grade companion providing 24/7 triage, personalized exercises, and clinician-backed learning modules.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="economics" class="scroll-mt-24">
+            <div class="mb-10 text-center md:text-left">
+                <h2 class="text-4xl font-bold mb-4 text-white">4. Financial Blueprint</h2>
+                <p class="text-gray-400 text-lg max-w-4xl">
+                    By replacing human clinical COGS with Agentic AI at scale, Omaia unlocks a high-margin SaaS model. Our target unit economics are designed to be aggressively profitable while providing exceptional value.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="glass-card rounded-2xl p-8 shadow-2xl">
+                    <h3 class="text-2xl font-bold text-gold mb-2">Target Unit Economics</h3>
+                    <p class="text-sm text-gray-400 mb-6">Breakdown of the targeted $70 Annual Contract Value (ACV) per user.</p>
+                    <div class="chart-container">
+                        <canvas id="economicsChart"></canvas>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 gap-6">
+                    <div class="glass-card rounded-2xl p-8 flex flex-col justify-center items-center text-center border border-white/5 hover:border-gold/30 transition-colors">
+                        <div class="text-6xl mb-4">📈</div>
+                        <h4 class="text-5xl font-black text-white mb-2">90%</h4>
+                        <div class="text-gold font-bold tracking-widest uppercase text-sm">Target Gross Margin</div>
+                        <p class="text-gray-400 mt-4 text-sm max-w-xs">Highly scalable architecture ensuring profitability as user volume expands.</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6 bg-gradient-to-br from-white/5 to-transparent">
+                        <h4 class="text-lg font-bold text-white mb-2">B2B & B2B2C Strategy</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed mb-4">We monetize through channel partners (Insurers reducing medical claims) and NHS/Public Health entities (improving waitlist capacity and outcomes).</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white/10 rounded-full text-xs font-semibold text-gray-300">Licensing Model</span>
+                            <span class="px-3 py-1 bg-white/10 rounded-full text-xs font-semibold text-gray-300">Value-Based Pricing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="scroll-mt-24">
+            <div class="mb-10 text-center">
+                <h2 class="text-4xl font-bold mb-4 text-white">5. Commercial Roadmap to Scale</h2>
+                <p class="text-gray-400 text-lg max-w-3xl mx-auto">
+                    A clearly defined, de-risked path from clinical validation to systemic global adoption by 2027.
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto relative pt-10">
+                <div class="absolute left-[27px] md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-1 bg-white/10 rounded-full"></div>
+                
+                <div class="relative flex flex-col md:flex-row items-center mb-16 md:mb-12">
+                    <div class="md:w-1/2 md:pr-12 md:text-right w-full pl-16 md:pl-0">
+                        <h3 class="text-2xl font-bold text-teal mb-1">H1 2026</h3>
+                        <p class="text-gray-400">Clinical validation and MVP optimization through our Open Beta launch.</p>
+                    </div>
+                    <div class="absolute left-4 md:left-1/2 w-8 h-8 -translate-x-1/2 rounded-full border-4 border-[#0C0C0C] bg-teal z-10 flex items-center justify-center shadow-[0_0_15px_rgba(75,144,142,0.5)]"></div>
+                    <div class="md:w-1/2 md:pl-12 w-full mt-2 md:mt-0 pl-16 md:pl-0">
+                        <div class="inline-block px-3 py-1 bg-teal/20 text-teal text-xs font-bold rounded-lg uppercase tracking-wider">Validation</div>
+                    </div>
+                </div>
+
+                <div class="relative flex flex-col md:flex-row-reverse items-center mb-16 md:mb-12">
+                    <div class="md:w-1/2 md:pl-12 md:text-left w-full pl-16 md:pl-0">
+                        <h3 class="text-2xl font-bold text-coral mb-1">H2 2026 (PoC Phase)</h3>
+                        <p class="text-gray-400">Launch of Insurers' & Employers' Hubs to co-create preventative policy offers and gather commercial metrics.</p>
+                    </div>
+                    <div class="absolute left-4 md:left-1/2 w-8 h-8 -translate-x-1/2 rounded-full border-4 border-[#0C0C0C] bg-coral z-10 flex items-center justify-center shadow-[0_0_15px_rgba(226,125,96,0.5)]"></div>
+                    <div class="md:w-1/2 md:pr-12 w-full mt-2 md:mt-0 md:text-right pl-16 md:pl-0">
+                        <div class="inline-block px-3 py-1 bg-coral/20 text-coral text-xs font-bold rounded-lg uppercase tracking-wider">Commercial Proof</div>
+                    </div>
+                </div>
+
+                <div class="relative flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 md:pr-12 md:text-right w-full pl-16 md:pl-0">
+                        <h3 class="text-2xl font-bold text-gold mb-1">2027 & Beyond</h3>
+                        <p class="text-gray-400">Systemic adoption across European and global healthcare infrastructures.</p>
+                    </div>
+                    <div class="absolute left-4 md:left-1/2 w-8 h-8 -translate-x-1/2 rounded-full border-4 border-[#0C0C0C] bg-gold z-10 flex items-center justify-center shadow-[0_0_15px_rgba(232,168,124,0.5)]"></div>
+                    <div class="md:w-1/2 md:pl-12 w-full mt-2 md:mt-0 pl-16 md:pl-0">
+                        <div class="inline-block px-3 py-1 bg-gold/20 text-gold text-xs font-bold rounded-lg uppercase tracking-wider">Scale</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-white/10 bg-[#080808] py-12 px-6 text-center">
+        <h2 class="text-2xl font-black tracking-widest text-white mb-2">OMAIA</h2>
+        <p class="text-gray-500 text-sm mb-6">Getting the Start of Life Right.</p>
+        <div class="flex justify-center items-center space-x-4 text-xs text-gray-400 font-semibold tracking-wider">
+            <span>Nina Larsen (CEO)</span>
+            <span>&bull;</span>
+            <a href="mailto:nina@omaia.ai" class="hover:text-coral transition-colors">nina@omaia.ai</a>
+            <span>&bull;</span>
+            <a href="http://www.omaia.ai" class="hover:text-teal transition-colors" target="_blank">www.omaia.ai</a>
+        </div>
+    </footer>
+
+    <script>
+        const wrapLabel = (label) => {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + word).length > 16) {
+                    if (currentLine) lines.push(currentLine.trim());
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            }
+            if (currentLine) lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const globalTooltipConfig = {
+            tooltip: {
+                backgroundColor: 'rgba(12, 12, 12, 0.9)',
+                titleFont: { family: 'Inter', size: 14, weight: 'bold' },
+                bodyFont: { family: 'Inter', size: 13 },
+                padding: 12,
+                borderColor: 'rgba(255,255,255,0.1)',
+                borderWidth: 1,
+                callbacks: {
+                    title: function(tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        if (Array.isArray(label)) {
+                            return label.join(' ');
+                        } else {
+                            return label;
+                        }
+                    }
+                }
+            }
+        };
+
+        Chart.defaults.color = '#9ca3af';
+        Chart.defaults.font.family = 'Inter';
+
+        const ctxCrisis = document.getElementById('crisisChart').getContext('2d');
+        new Chart(ctxCrisis, {
+            type: 'doughnut',
+            data: {
+                labels: ["Clinically Significant Anxiety & Stress", "Standard Care Pathway"].map(wrapLabel),
+                datasets: [{
+                    data: [25, 75],
+                    backgroundColor: ['#E27D60', '#1f2937'],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '75%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true } },
+                    ...globalTooltipConfig
+                }
+            }
+        });
+
+        const ctxMarket = document.getElementById('marketChart').getContext('2d');
+        new Chart(ctxMarket, {
+            type: 'bar',
+            data: {
+                labels: ["Total Addressable Market (TAM)", "Serviceable Addressable Market (SAM)", "Serviceable Obtainable Market (SOM)"].map(wrapLabel),
+                datasets: [{
+                    label: 'Millions of Individuals',
+                    data: [126.1, 31.5, 0.315],
+                    backgroundColor: ['#1f2937', '#4B908E', '#E8A87C'],
+                    borderRadius: 6,
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { 
+                        grid: { color: 'rgba(255,255,255,0.05)', drawBorder: false },
+                        title: { display: true, text: 'Millions', color: '#6b7280' }
+                    },
+                    y: { 
+                        grid: { display: false, drawBorder: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    ...globalTooltipConfig
+                }
+            }
+        });
+
+        const ctxEconomics = document.getElementById('economicsChart').getContext('2d');
+        new Chart(ctxEconomics, {
+            type: 'bar',
+            data: {
+                labels: ["Annual Contract Value ($70 Target)"].map(wrapLabel),
+                datasets: [
+                    {
+                        label: 'Estimated COGS',
+                        data: [7],
+                        backgroundColor: '#1f2937',
+                        borderRadius: { topLeft: 0, topRight: 0, bottomLeft: 8, bottomRight: 8 },
+                        borderWidth: 0
+                    },
+                    {
+                        label: 'Gross Margin (90%)',
+                        data: [63],
+                        backgroundColor: '#E8A87C',
+                        borderRadius: { topLeft: 8, topRight: 8, bottomLeft: 0, bottomRight: 0 },
+                        borderWidth: 0
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { 
+                        stacked: true, 
+                        grid: { display: false, drawBorder: false }
+                    },
+                    y: { 
+                        stacked: true, 
+                        grid: { color: 'rgba(255,255,255,0.05)', drawBorder: false },
+                        ticks: { callback: function(value) { return '$' + value; } }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } },
+                    ...globalTooltipConfig
+                }
+            }
+        });
+    </script>
+</body>
+</html>
